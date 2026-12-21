@@ -75,7 +75,7 @@ algorithm for log-concave densities.
 ``` r
 x <- seq(-4, 4, length = 300)
 ghf.plot(x, kappa = 1, gamma = 1, lwd = 2)
-ghf.plot(x, kappa = 3, gamma = 0.5, add = TRUE, lty = 2, lwd = 2)
+ghf.plot(x, kappa = 3, gamma = 0.5, add = TRUE, lty = 2, lwd = 2, col = "blue")
 ghf.plot(x, kappa = 0.5, gamma = 3, add = TRUE, lty = 3, lwd = 2)
 legend("topleft", lty = 1:3, lwd = 2, bty = "n",
        legend = c("kappa = gamma = 1", "kappa = 3, gamma = 0.5", "kappa = 0.5, gamma = 3"))
