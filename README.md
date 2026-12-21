@@ -8,10 +8,11 @@ quantile function, random generation and maximum likelihood fitting for
 the general hyperbola family (GHF) of distributions.
 
 The GHF is a location–dispersion family on the real line, with density
+
 $$
-f(x;\mu,\tau,\kappa,\gamma) = a(\tau;\kappa,\gamma)\,\exp\{-\tau\, d(x-\mu)\},
-\qquad
-d(t) = \frac{1}{\kappa+\gamma}\left\{\frac{e^{\kappa t}-1}{\kappa}+\frac{e^{-\gamma t}-1}{\gamma}\right\},
+  f(x;\mu,\tau,\kappa,\gamma) = a(\tau;\kappa,\gamma)\,\exp\{-\tau\, d(x-\mu)\},
+  \qquad
+  d(t) = \frac{1}{\kappa+\gamma}\left\{\frac{e^{\kappa t}-1}{\kappa}+\frac{e^{-\gamma t}-1}{\gamma}\right\},
 $$
 
 where $\mu$ is the mode, $\tau > 0$ the precision, and
