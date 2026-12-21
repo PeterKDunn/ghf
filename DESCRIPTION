@@ -19,3 +19,5 @@ Author: Peter K. Dunn [aut, cre],
   Toshio Ohnishi [ctb]
 Maintainer: Peter K. Dunn <pdunn2@usc.edu.au>
 Config/roxygen2/version: 8.1.2
+URL: https://github.com/PeterKDunn/ghf
+BugReports: https://github.com/PeterKDunn/ghf/issues
