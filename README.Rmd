@@ -91,9 +91,10 @@ legend("topleft", lty = 1:3, lwd = 2, bty = "n",
 
 ## Maximum likelihood fitting
 
-`ghf.fit()` fits the GHF to a sample. It standardises the data, profiles out
-the mode (in closed form) and the precision (a concave one-dimensional
-problem), and maximises the profile likelihood over the two shape parameters.
+`ghf.fit()` fits the GHF to a sample.
+It standardises the data, profiles out the mode (in closed form) and the 
+precision (a concave one-dimensional problem), and maximises the profile 
+likelihood over the two shape parameters.
 It returns estimates, standard errors and the log-likelihood, and warns when a
 shape estimate reaches the edge of its search range (the normal or log-gamma
 boundary).
@@ -111,6 +112,7 @@ A symmetric fit constrains $\kappa = \gamma$:
 ```{r}
 ghf.fit(rghf(300, mu = -5, tau = 3, kappa = 2, gamma = 2), symmetric = TRUE)
 ```
+
 
 ## Regression on the mode
 
