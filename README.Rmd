@@ -1,0 +1,132 @@
+---
+output: github_document
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file. -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  out.width = "100%"
+)
+```
+
+# ghf: the general hyperbola family of distributions
+
+The **ghf** package provides the density, distribution function, quantile
+function, random generation and maximum likelihood fitting for the general
+hyperbola family (GHF) of distributions.
+
+The GHF is a location--dispersion family on the real line, with density
+$$
+f(x;\mu,\tau,\kappa,\gamma) = a(\tau;\kappa,\gamma)\,\exp\{-\tau\, d(x-\mu)\},
+\qquad
+d(t) = \frac{1}{\kappa+\gamma}\left\{\frac{e^{\kappa t}-1}{\kappa}+\frac{e^{-\gamma t}-1}{\gamma}\right\},
+$$
+
+where $\mu$ is the mode, $\tau > 0$ the precision, and $\kappa, \gamma \ge 0$
+the shape parameters. The family:
+
+* is log-concave and unimodal, with tails lighter than the normal's on both sides;
+* is left-skewed when $\kappa > \gamma$, right-skewed when $\kappa < \gamma$, and symmetric when $\kappa = \gamma$;
+* contains the normal distribution (as $\kappa, \gamma \to 0$), log-gamma
+  distributions (as one shape tends to 0) and the logarithm of the hyperbola
+  distribution ($\kappa = \gamma = 1$);
+* is closed under location--scale change;
+* is closed under conjugate updating, and gives a conjugate prior for the
+  log-mean of Tweedie (Poisson--gamma) models.
+
+## Installation
+
+```{r, eval = FALSE}
+# From a source tarball:
+install.packages("ghf_0.6.1.tar.gz", repos = NULL, type = "source")
+```
+
+## Distribution functions
+
+The `d`, `p`, `q` and `r` functions follow the usual R conventions
+(`log`, `lower.tail` and `log.p` arguments).
+
+```{r}
+library(ghf)
+
+x <- c(-1, 0, 1)
+dghf(x, mu = 0, tau = 2, kappa = 3, gamma = 1)
+p <- pghf(x, mu = 0, tau = 2, kappa = 3, gamma = 1)
+p
+qghf(p, mu = 0, tau = 2, kappa = 3, gamma = 1)
+
+set.seed(1)
+y <- rghf(5, mu = 10, tau = 0.5, kappa = 1.5, gamma = 0.4)
+y
+```
+
+The normalising constant does not depend on $\mu$, so the density is accurate
+for data far from the origin:
+
+```{r}
+dghf(100.88, mu = 99.8, tau = 2.37, kappa = 1, gamma = 1)
+```
+
+Random variates are exact: `rghf()` uses Devroye's (1984) rejection algorithm
+for log-concave densities.
+
+## Plotting densities
+
+```{r densities, fig.height = 3.5}
+x <- seq(-4, 4, length = 300)
+ghf.plot(x, kappa = 1, gamma = 1, lwd = 2)
+ghf.plot(x, kappa = 3, gamma = 0.5, add = TRUE, lty = 2, lwd = 2)
+ghf.plot(x, kappa = 0.5, gamma = 3, add = TRUE, lty = 3, lwd = 2)
+legend("topleft", lty = 1:3, lwd = 2, bty = "n",
+       legend = c("kappa = gamma = 1", "kappa = 3, gamma = 0.5", "kappa = 0.5, gamma = 3"))
+```
+
+## Maximum likelihood fitting
+
+`ghf.fit()` fits the GHF to a sample. It standardises the data, profiles out
+the mode (in closed form) and the precision (a concave one-dimensional
+problem), and maximises the profile likelihood over the two shape parameters.
+It returns estimates, standard errors and the log-likelihood, and warns when a
+shape estimate reaches the edge of its search range (the normal or log-gamma
+boundary).
+
+```{r}
+set.seed(2026)
+y <- rghf(1000, mu = 10, tau = 0.5, kappa = 1.5, gamma = 0.4)
+fit <- ghf.fit(y)
+fit
+AIC(fit)
+```
+
+A symmetric fit constrains $\kappa = \gamma$:
+
+```{r}
+ghf.fit(rghf(300, mu = -5, tau = 3, kappa = 2, gamma = 2), symmetric = TRUE)
+```
+
+## Regression on the mode
+
+`ghf.linfit()` fits a linear model for the mode, $\mu_i = x_i^\top\beta$,
+with GHF errors. The fitted model is for the conditional **mode**, which
+differs from the conditional mean (estimated by least squares) when the
+errors are skewed.
+
+```{r}
+set.seed(7)
+n <- 300
+z <- runif(n, 0, 10)
+w <- 2 + 0.7 * z + rghf(n, 0, tau = 1, kappa = 3, gamma = 0.5)
+ghf.linfit(w ~ z)
+coef(lm(w ~ z))
+```
+
+Fitted objects have `print`, `coef`, `vcov` and `logLik` methods.
+
+## Reference
+
+Dunn, P. K. and Ohnishi, T. *The general hyperbola family of distributions*.
+In preparation.

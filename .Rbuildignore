@@ -1,0 +1,12 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^CRAN-SUBMISSION$
+
+^cran-comments\.md$
+^revdep$
+^README\.Rmd$
+^Meta$
+^doc$
+^src/Makevars$
+^\.positai$
+^\.claude$

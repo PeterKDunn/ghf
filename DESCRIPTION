@@ -1,0 +1,21 @@
+Package: ghf
+Type: Package
+Title: The General Hyperbola Family of Distributions
+Version: 1.0.0
+Date: 2026-12-18
+Authors@R: c(person("Peter K.", "Dunn", role = c("aut", "cre"),
+                    email = "pdunn2@usc.edu.au"),
+             person("Toshio", "Ohnishi", role = "ctb"))
+Description: Density, distribution function, quantiles, random generation and
+    maximum likelihood fitting (including linear regression on the mode) for
+    the general hyperbola family of distributions, a location-dispersion family
+    on the real line that is closed under conjugate updating.
+License: GPL (>= 2)
+Imports: stats, graphics
+Encoding: UTF-8
+NeedsCompilation: no
+Packaged: 2026-12-18 06:53:19 UTC; root
+Author: Peter K. Dunn [aut, cre],
+  Toshio Ohnishi [ctb]
+Maintainer: Peter K. Dunn <pdunn2@usc.edu.au>
+Config/roxygen2/version: 8.1.2

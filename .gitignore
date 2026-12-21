@@ -1,0 +1,9 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.mod0
+*.pdf
+.DS_Store
+*.Rproj
+*.md

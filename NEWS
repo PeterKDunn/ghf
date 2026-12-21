@@ -1,0 +1,32 @@
+ghf 0.6 (2026-12-18)
+====================
+
+Fitting
+  * ghf.fit() has been rewritten. It now standardises the data (the GHF is
+    closed under location-scale change), profiles out mu (closed form) and
+    tau (a concave one-dimensional problem), and maximises the profile
+    likelihood over (log kappa, log gamma) by Nelder-Mead (restarted once)
+    from the best point of a grid of starting values.
+    It returns standard errors, the log-likelihood and AIC, and warns when a
+    shape estimate reaches the edge of its search range.
+  * ghf.linfit() has been rewritten on the same engine. The 0.51 version
+    referred to an undefined 'x', had a mis-sized 'lower' vector, and its
+    infinite-likelihood kludge returned a vector instead of a number.
+  * Starting values are no longer supplied by the user.
+
+Distributions
+  * dghf() now normalises by default (normalize = TRUE), and computes the
+    normalising constant once, on the scale u = x - mu. In 0.51 it integrated
+    over x for every observation, which returned Inf for data far from zero
+    (for example, mean 100) and made ghf.fit() fail.
+  * Closed forms are used for the normal, log-gamma and symmetric (Bessel)
+    cases; a series is used for the deviance where the closed form would
+    cancel.
+  * 'logf' is deprecated in favour of 'log'.
+  * pghf() integrates the smaller tail; it gains lower.tail and log.p.
+  * qghf() has been rewritten. The 0.51 version referred to an undefined 'q',
+    selected no probabilities (p < 0 & p > 1), returned 0 for p = 0, and
+    could loop forever.
+  * rghf() now uses Devroye's (1984) exact rejection algorithm for
+    log-concave densities instead of numerically inverting qghf().
+  * ghf.plot() is simplified: use add = TRUE to add to an existing plot.
