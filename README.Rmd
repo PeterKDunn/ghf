@@ -20,11 +20,15 @@ function, random generation and maximum likelihood fitting for the general
 hyperbola family (GHF) of distributions.
 
 The GHF is a location--dispersion family on the real line, with density
-$$
-  f(x;\mu,\tau,\kappa,\gamma) = a(\tau;\kappa,\gamma) \exp\lbrace -\tau d(x-\mu) \rbrace,
-  \qquad
-  d(t) = \frac{1}{\kappa+\gamma}\left\lbrace \frac{e^{\kappa t}-1}{\kappa}+\frac{e^{-\gamma t}-1}{\gamma}\right\rbrace,
-$$
+
+````{=gfm}
+```math
+f(x;\mu,\tau,\kappa,\gamma) = a(\tau;\kappa,\gamma)\,\exp\{-\tau\, d(x-\mu)\},
+\qquad
+d(t) = \frac{1}{\kappa+\gamma}\left\{\frac{e^{\kappa t}-1}{\kappa}+\frac{e^{-\gamma t}-1}{\gamma}\right\},
+```
+````
+
 
 where $\mu$ is the mode, $\tau > 0$ the precision, and $\kappa, \gamma \ge 0$
 the shape parameters. The family:
