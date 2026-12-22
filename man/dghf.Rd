@@ -7,16 +7,7 @@
 \alias{rghf}
 \title{The general hyperbola family of distributions}
 \usage{
-dghf(
-  x,
-  mu = 0,
-  tau = 1,
-  kappa = 1,
-  gamma = 1,
-  log = FALSE,
-  normalize = TRUE,
-  logf
-)
+dghf(x, mu = 0, tau = 1, kappa = 1, gamma = 1, log = FALSE, normalize = TRUE)
 
 pghf(
   q,
@@ -57,8 +48,6 @@ given on the log scale.}
 unnormalised kernel \eqn{\exp\{-\tau d(x-\mu)\}}{exp(-tau d(x - mu))}.
 The default is \code{TRUE}.}
 
-\item{logf}{deprecated; use \code{log}.}
-
 \item{lower.tail}{logical; if \code{TRUE} (the default), probabilities are
 \eqn{P(X \le x)}{P(X <= x)}, otherwise \eqn{P(X > x)}{P(X > x)}.}
 
@@ -81,7 +70,7 @@ The density is
 f(x) = a(tau; kappa, gamma) exp(-tau d(x - mu)),}
 with unit deviance
 \deqn{d(t) = \frac{1}{\kappa+\gamma}\left\{\frac{e^{\kappa t}-1}{\kappa}+\frac{e^{-\gamma t}-1}{\gamma}\right\}.}{
-d(t) = {(exp(kappa t) - 1)/kappa + (exp(-gamma t) - 1)/gamma} / (kappa + gamma).}
+d(t) = ((exp(kappa t) - 1)/kappa + (exp(-gamma t) - 1)/gamma) / (kappa + gamma).}
 The density is log-concave and unimodal with mode \eqn{\mu}{mu}. It is
 left-skewed when \eqn{\kappa > \gamma}{kappa > gamma}, right-skewed when
 \eqn{\kappa < \gamma}{kappa < gamma} and symmetric when they are equal.
@@ -93,11 +82,11 @@ logarithm of a hyperbola distribution.
 The normalising constant does not depend on \eqn{\mu}{mu}. It is computed in
 closed form where one exists (normal, log-gamma and symmetric cases, the last
 using \code{\link{besselK}}), and otherwise by numerical integration on the
-standardised scale \eqn{u = x - \mu}{u = x - mu}, over the interval where
+centred scale \eqn{u = x - \mu}{u = x - mu}, over the interval where
 \eqn{\tau d(u) \le 60}{tau d(u) <= 60}. The deviance is evaluated with a power
 series where the closed form would lose accuracy.
 
-\code{pghf} integrates the density over the smaller tail, using an
+\code{pghf} integrates the density over the tail beyond \code{q} on the far side of the mode, using an
 asymptotic tail bound beyond the integration range; \code{qghf} inverts
 \code{pghf} with \code{\link{uniroot}}, working on the log scale of the
 smaller tail. \code{rghf} uses Devroye's (1984) rejection algorithm for

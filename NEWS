@@ -16,8 +16,10 @@ Distributions
   * Closed forms are used for the normal, log-gamma and symmetric (Bessel)
     cases; a series is used for the deviance where the closed form would
     cancel.
-  * pghf() integrates the smaller tail; it includes lower.tail and log.p.
-  * qghf() 
+  * pghf() integrates the tail beyond q on the far side of the mode; 
+    it includes lower.tail and log.p.
+  * qghf() solves on the log scale of the tail beyond the quantile, so it is
+    accurate far into both tails.
   * rghf() uses Devroye's (1984) exact rejection algorithm for
     log-concave densities rather than numerically inverting qghf().
   * ghf.plot() uses add = TRUE to add to an existing plot.

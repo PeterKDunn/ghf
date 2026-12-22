@@ -14,7 +14,7 @@
 #' f(x) = a(tau; kappa, gamma) exp(-tau d(x - mu)),}
 #' with unit deviance
 #' \deqn{d(t) = \frac{1}{\kappa+\gamma}\left\{\frac{e^{\kappa t}-1}{\kappa}+\frac{e^{-\gamma t}-1}{\gamma}\right\}.}{
-#' d(t) = {(exp(kappa t) - 1)/kappa + (exp(-gamma t) - 1)/gamma} / (kappa + gamma).}
+#' d(t) = ((exp(kappa t) - 1)/kappa + (exp(-gamma t) - 1)/gamma) / (kappa + gamma).}
 #' The density is log-concave and unimodal with mode \eqn{\mu}{mu}. It is
 #' left-skewed when \eqn{\kappa > \gamma}{kappa > gamma}, right-skewed when
 #' \eqn{\kappa < \gamma}{kappa < gamma} and symmetric when they are equal.
@@ -26,11 +26,11 @@
 #' The normalising constant does not depend on \eqn{\mu}{mu}. It is computed in
 #' closed form where one exists (normal, log-gamma and symmetric cases, the last
 #' using \code{\link{besselK}}), and otherwise by numerical integration on the
-#' standardised scale \eqn{u = x - \mu}{u = x - mu}, over the interval where
+#' centred scale \eqn{u = x - \mu}{u = x - mu}, over the interval where
 #' \eqn{\tau d(u) \le 60}{tau d(u) <= 60}. The deviance is evaluated with a power
 #' series where the closed form would lose accuracy.
 #'
-#' \code{pghf} integrates the density over the smaller tail, using an
+#' \code{pghf} integrates the density over the tail beyond \code{q} on the far side of the mode, using an
 #' asymptotic tail bound beyond the integration range; \code{qghf} inverts
 #' \code{pghf} with \code{\link{uniroot}}, working on the log scale of the
 #' smaller tail. \code{rghf} uses Devroye's (1984) rejection algorithm for
@@ -49,7 +49,6 @@
 #' @param normalize logical; if \code{FALSE}, \code{dghf} returns the
 #'   unnormalised kernel \eqn{\exp\{-\tau d(x-\mu)\}}{exp(-tau d(x - mu))}.
 #'   The default is \code{TRUE}.
-#' @param logf deprecated; use \code{log}.
 #' @param lower.tail logical; if \code{TRUE} (the default), probabilities are
 #'   \eqn{P(X \le x)}{P(X <= x)}, otherwise \eqn{P(X > x)}{P(X > x)}.
 #'
@@ -89,19 +88,21 @@
 #'
 #' @export
 dghf <- function(x, mu = 0, tau = 1, kappa = 1, gamma = 1,
-                 log = FALSE, normalize = TRUE, logf) {
-   if ( !missing(logf) ) {
-      warning("argument 'logf' is deprecated; use 'log' instead.")
-      log <- logf
-   }
+                 log = FALSE, normalize = TRUE) {
    .ghf.check(tau, kappa, gamma)
-   n <- max( length(x), length(mu) )
-   x <- rep_len(x, n)
+   n  <- max( length(x), length(mu) )
+   x  <- rep_len(x, n)
    mu <- rep_len(mu, n)
    
-   lf <- -tau * .ghf.dev( x - mu, kappa, gamma )
-   if ( normalize ) lf <- lf - .ghf.logK(tau, kappa, gamma)
+   lf <- -tau * .ghf.dev( x - mu, 
+                          kappa = kappa, 
+                          gamma = gamma )
+   if ( normalize ) lf <- lf - .ghf.logK(tau = tau, 
+                                         kappa = kappa, 
+                                         gamma = gamma)
+   
    lf[ is.nan(lf) ] <- -Inf
+   
    if ( log ) lf else exp(lf)
 }
 
@@ -111,16 +112,16 @@ dghf <- function(x, mu = 0, tau = 1, kappa = 1, gamma = 1,
 ### bound  f(u) / (tau |d'(u)|), which holds because the log-density is concave.
 .ghf.lowertail <- function(u, tau, kappa, gamma, logK, b) {
    kern <- function(v) {
-     exp( -tau * .ghf.dev(v, kappa, gamma) - logK )
+     exp( -tau * .ghf.dev(v, kappa = kappa, gamma = gamma) - logK )
    }
    
    if ( u < b[1] ) {
-      return( -tau * .ghf.dev(u, kappa, gamma) - logK -
-              log( tau * abs( .ghf.dev1(u, kappa, gamma) ) ) )
+      return( -tau * .ghf.dev(u, kappa = kappa, gamma = gamma) - logK -
+              log( tau * abs( .ghf.dev1(u, kappa = kappa, gamma = gamma) ) ) )
    }
    log( stats::integrate(kern, 
-                         b[1], 
-                         u, 
+                         lower = b[1], 
+                         upper = u, 
                          rel.tol = 1e-10, 
                          subdivisions = 500L)$value )
 }
@@ -130,19 +131,22 @@ dghf <- function(x, mu = 0, tau = 1, kappa = 1, gamma = 1,
 #' @export
 pghf <- function(q, mu = 0, tau = 1, kappa = 1, gamma = 1,
                  lower.tail = TRUE, log.p = FALSE) {
-   .ghf.check(tau, kappa, gamma)
+   .ghf.check(tau = tau, 
+              kappa = kappa, 
+              gamma = gamma)
    n <- max( length(q), length(mu) )
    u <- rep_len(q, n) - rep_len(mu, n)
-   logK <- .ghf.logK(tau, 
-                     kappa, 
-                     gamma)
-   b <- .ghf.bounds(tau, 
-                    kappa, 
-                    gamma)
+   logK <- .ghf.logK(tau = tau, 
+                     kappa = kappa, 
+                     gamma = gamma)
+   b <- .ghf.bounds(tau = tau, 
+                    kappa = kappa, 
+                    gamma = gamma)
    ans <- numeric(n)
    for (i in seq_len(n)) {
       ui <- u[i]
-      if ( is.na(ui) ) { ans[i] <- NA; next }
+      if ( is.na(ui) ) { 
+        ans[i] <- NA; next }
       if ( ui == -Inf ) { lp.low <- -Inf; lp.up <- 0 }
       else if ( ui == Inf ) { lp.low <- 0; lp.up <- -Inf }
       else if ( ui <= 0 ) {
@@ -163,15 +167,19 @@ pghf <- function(q, mu = 0, tau = 1, kappa = 1, gamma = 1,
 #' @export
 qghf <- function(p, mu = 0, tau = 1, kappa = 1, gamma = 1,
                  lower.tail = TRUE, log.p = FALSE) {
-   .ghf.check(tau, kappa, gamma)
+   .ghf.check(tau = tau, kappa = kappa, gamma = gamma)
    n <- max( length(p), length(mu) )
    p <- rep_len(p, n)
    mu <- rep_len(mu, n)
+   
    if ( log.p ) p <- exp(p)
    if ( !lower.tail ) p <- 1 - p
-   if ( any( p < 0 | p > 1, na.rm = TRUE ) )
+   
+   if ( any( p < 0 | p > 1, na.rm = TRUE ) ) {
       stop("all values of p must be between 0 and 1.")
-   b <- .ghf.bounds(tau, kappa, gamma)
+   }
+   b <- .ghf.bounds(tau = tau, kappa = kappa, gamma = gamma)
+   
    ans <- numeric(n)
    for (i in seq_len(n)) {
       if ( is.na(p[i]) ) { ans[i] <- NA; next }
@@ -180,14 +188,15 @@ qghf <- function(p, mu = 0, tau = 1, kappa = 1, gamma = 1,
       # Solve on the log scale of the smaller tail, for accuracy in both tails
       if ( p[i] <= 0.5 ) {
          target <- log(p[i])
-         f <- function(u) pghf(u, 0, tau, kappa, gamma, log.p = TRUE) - target
+         f <- function(u) pghf(u, mu = 0, tau = tau, kappa = kappa, gamma = gamma, log.p = TRUE) - target
       } else {
          target <- log1p( -p[i] )
-         f <- function(u) target - pghf(u, 0, tau, kappa, gamma,
-                                        lower.tail = FALSE, log.p = TRUE)
+         f <- function(u) target - pghf(u, mu = 0, tau = tau, kappa = kappa, gamma = gamma,
+                                        lower.tail = FALSE, 
+                                        log.p = TRUE)
       }
       u <- stats::uniroot(f, 
-                          b, 
+                          interval = b, 
                           extendInt = "upX",
                           tol = 1e-10 * diff(b))$root
       ans[i] <- mu[i] + u
@@ -209,15 +218,27 @@ rghf <- function(n, mu = 0, tau = 1, kappa = 1, gamma = 1) {
    if ( length(n) > 1 ) n <- length(n)
    if ( n < 1 ) return( numeric(0) )
    
-   .ghf.check(tau, kappa, gamma)
-   logK <- .ghf.logK(tau, kappa, gamma)
-   p.left <- pghf(0, 0, tau, kappa, gamma)          # P(U <= 0)
+   .ghf.check(tau = tau, 
+              kappa = kappa, 
+              gamma = gamma)
+   logK <- .ghf.logK(tau = tau, 
+                     kappa = kappa, 
+                     gamma = gamma)
+   p.left <- pghf(0, 
+                  mu = 0, 
+                  tau = tau, 
+                  kappa = kappa, 
+                  gamma = gamma)          # P(U <= 0)
    n.left <- stats::rbinom(1, n, p.left)
 
    one.side <- function(m, k, g, pside) {
       # Half-density on (0, Inf): f(v) / pside, value at 0 is exp(-logK) / pside
       f0 <- exp(-logK) / pside
-      g.fun <- function(x) exp( -tau * .ghf.dev(x / f0, k, g) )   # rescaled, g(0) = 1
+      g.fun <- function(x) {
+        exp( -tau * .ghf.dev(x / f0, 
+                             kappa = k, 
+                             gamma = g) )   # rescaled, g(0) = 1
+      }
       
       out <- numeric(0)
       while ( length(out) < m ) {
@@ -235,8 +256,17 @@ rghf <- function(n, mu = 0, tau = 1, kappa = 1, gamma = 1) {
       }
       out[ seq_len(m) ] / f0
    }
-   left  <- if ( n.left > 0 ) -one.side(n.left, gamma, kappa, p.left) else numeric(0)
-   right <- if ( n - n.left > 0 ) one.side(n - n.left, kappa, gamma, 1 - p.left) else numeric(0)
+   left  <- if ( n.left > 0 ) {
+     -one.side(n.left, gamma, kappa, p.left) 
+   } else {
+      numeric(0)
+   }
+   right <- if ( n - n.left > 0 ) {
+     one.side(n - n.left, kappa, gamma, 1 - p.left) 
+   } else {
+     numeric(0)
+   }
+   
    u <- c(left, right)
    u <- u[ sample.int(n) ]
    mu + u

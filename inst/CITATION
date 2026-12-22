@@ -2,11 +2,20 @@ header = "To cite ghf in publications, please use the following articles as appr
 
 
 bibentry(
+	bibtype = "article",
+	author  = "Peter K. Dunn and Toshioa Ohnishi",
+ 	year    = 2026,
+ 	title   = "The General Hyperbola Family of Distributions",
+ 	journal = "(Inm preparation)",
+	textVersion = "Dunn, P. K. and Ohnishi, T. (2026).  The General Hyperbola Family of Distributions. (In preparation)."
+)
+
+bibentry(
 	bibtype = "Manual",
 	author  = "Peter K. Dunn",
  	year    = 2026,
-  note    = "R package version 1.0",
+  note    = "R package version 1.0.0",
  	title   = "The General Hyperbola Family of Distributions",
-	textVersion = "Dunn, P. K. (2026).  The General Hyperbola Family of Distributions. R package version 1.0."
+	textVersion = "Dunn, P. K. (2026).  The General Hyperbola Family of Distributions. R package version 1.0.0."
 )
 

@@ -32,6 +32,14 @@ Ohnishi, T. and Yanagimoto, T. (2007).
 Conjugate location--dispersion families.
 \emph{Journal of the Japan Statistical Society}.
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/PeterKDunn/ghf}
+  \item Report bugs at \url{https://github.com/PeterKDunn/ghf/issues}
+}
+
+}
 \author{
 \strong{Maintainer}: Peter K. Dunn \email{pdunn2@usc.edu.au}
 

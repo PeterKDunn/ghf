@@ -12,6 +12,8 @@ Description: Density, distribution function, quantiles, random generation and
     on the real line that is closed under conjugate updating.
 License: GPL (>= 2)
 Imports: stats, graphics
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3
 Encoding: UTF-8
 NeedsCompilation: no
 Packaged: 2026-12-18 06:53:19 UTC; root
