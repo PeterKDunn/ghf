@@ -15,7 +15,7 @@ family on the real line that is closed under conjugate updating.
 The GHF has density proportional to
 \eqn{\exp\{-\tau d(x-\mu)\}}{exp(-tau d(x - mu))}, where
 \deqn{d(t) = \frac{1}{\kappa+\gamma}\left\{\frac{e^{\kappa t}-1}{\kappa}+\frac{e^{-\gamma t}-1}{\gamma}\right\}.}{
-d(t) = {(exp(kappa t) - 1)/kappa + (exp(-gamma t) - 1)/gamma} / (kappa + gamma).}
+d(t) = ((exp(kappa t) - 1)/kappa + (exp(-gamma t) - 1)/gamma) / (kappa + gamma).}
 It is closed under conjugate updating (Ohnishi and Yanagimoto, 2007), and
 gives a conjugate prior for the log-mean of Tweedie (Poisson--gamma) models.
 
