@@ -1,3 +1,4 @@
+
 ghf 1.0.0 (2026-??-??)
 ====================
 
@@ -23,3 +24,13 @@ Distributions
   * rghf() uses Devroye's (1984) exact rejection algorithm for
     log-concave densities rather than numerically inverting qghf().
   * ghf.plot() uses add = TRUE to add to an existing plot.
+
+Tweedie conjugate analysis
+  * tweedie.post(): the GHF conjugate posterior for the log-mean of a
+    Tweedie model with 1 < xi < 2 and known xi and phi, with prior weights.
+    Returns the posterior GHF parameters, the credibility weight, and the
+    posterior mode, median, mean and equal-tailed interval for mu.
+  * tweedie.marglik(): the closed-form marginal log-likelihood (apart
+    from the Tweedie normalising term, which does not involve the prior).
+  * tweedie.eb(): empirical Bayes estimation of a common prior weight n0
+    across strata, with every stratum's posterior.

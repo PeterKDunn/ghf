@@ -3,6 +3,8 @@
 S3method(coef,ghf.fit)
 S3method(logLik,ghf.fit)
 S3method(print,ghf.fit)
+S3method(print,ghf.tweedie.eb)
+S3method(print,ghf.tweedie.post)
 S3method(vcov,ghf.fit)
 export(dghf)
 export(ghf.fit)
@@ -11,6 +13,9 @@ export(ghf.plot)
 export(pghf)
 export(qghf)
 export(rghf)
+export(tweedie.eb)
+export(tweedie.marglik)
+export(tweedie.post)
 importFrom(graphics,
   lines,
   plot
