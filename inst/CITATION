@@ -5,9 +5,9 @@ bibentry(
 	bibtype = "article",
 	author  = "Peter K. Dunn and Toshioa Ohnishi",
  	year    = 2026,
- 	title   = "The General Hyperbola Family of Distributions",
- 	journal = "(Inm preparation)",
-	textVersion = "Dunn, P. K. and Ohnishi, T. (2026).  The General Hyperbola Family of Distributions. (In preparation)."
+ 	title   = "The General Hyperbola Family: Closed-form Conjugate Inference for Tweedie Models with a Log Link",
+ 	journal = "(In preparation)",
+	textVersion = "Dunn, P. K. and Ohnishi, T. (2026).  The General Hyperbola Family: Closed-form Conjugate Inference for Tweedie Models with a Log Link. (In preparation)."
 )
 
 bibentry(
